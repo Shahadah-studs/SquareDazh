@@ -1,4 +1,194 @@
-        <section id="skins">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SquareDazh — Modding, Tweaks &amp; Removal Docs</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: radial-gradient(circle at top, #181836 0%, #070710 100%);
+            color: #ffffff;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            padding: 32px 18px;
+        }
+        .container {
+            max-width: 780px;
+            margin: 0 auto;
+            background: rgba(12, 12, 28, 0.94);
+            border: 2px solid #00f3ff;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 0 45px rgba(0, 243, 255, 0.2);
+        }
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-bottom: 1px solid rgba(0, 243, 255, 0.25);
+            padding-bottom: 18px;
+            margin-bottom: 24px;
+        }
+        h1 {
+            font-size: 30px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #00f3ff;
+            text-shadow: 2px 2px #ff007f;
+        }
+        .back-btn {
+            background: rgba(0, 243, 255, 0.15);
+            border: 1px solid #00f3ff;
+            color: #00f3ff;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 800;
+            text-decoration: none;
+            transition: 0.15s;
+        }
+        .back-btn:hover {
+            background: #00f3ff;
+            color: #070710;
+        }
+        .toc {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 26px;
+        }
+        .toc a {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 0, 127, 0.4);
+            color: #ff77b7;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .toc a:hover {
+            background: #ff007f;
+            color: #ffffff;
+        }
+        section {
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(0, 243, 255, 0.18);
+            border-radius: 12px;
+            padding: 20px 22px;
+        }
+        h2 {
+            font-size: 19px;
+            color: #00f3ff;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+        h3 {
+            font-size: 15px;
+            color: #ff007f;
+            margin: 14px 0 6px;
+        }
+        p, li {
+            font-size: 14px;
+            color: #d4d4eb;
+        }
+        ul, ol {
+            padding-left: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        code {
+            background: rgba(0, 243, 255, 0.14);
+            color: #00f3ff;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: Consolas, Monaco, monospace;
+            font-size: 13px;
+        }
+        pre {
+            background: #070712;
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            border-radius: 8px;
+            padding: 12px 14px;
+            overflow-x: auto;
+            margin: 10px 0;
+            font-family: Consolas, Monaco, monospace;
+            font-size: 12.5px;
+            color: #a6f7ff;
+        }
+        .danger-box {
+            border-color: rgba(255, 42, 42, 0.45);
+            background: rgba(255, 42, 42, 0.05);
+        }
+        .danger-box h2 {
+            color: #ff4d4d;
+        }
+        .wipe-btn {
+            margin-top: 12px;
+            background: rgba(255, 42, 42, 0.2);
+            border: 1px solid #ff4d4d;
+            color: #ff4d4d;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .wipe-btn:hover {
+            background: #ff4d4d;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="top-bar">
+            <h1>SQUAREDAZH DOCS</h1>
+            <a href="index.html" class="back-btn">← BACK TO DOWNLOAD</a>
+        </div>
+
+        <div class="toc">
+            <a href="#controls">🎮 Controls &amp; Shortcuts</a>
+            <a href="#physics">⚡ Modding Physics</a>
+            <a href="#skins">🎨 Adding Custom Skins</a>
+            <a href="#levels">🧱 Building Custom Levels</a>
+            <a href="#audio">🔊 Tweaking Synth Audio</a>
+            <a href="#removal">🗑️ How to Uninstall &amp; Wipe Saves</a>
+        </div>
+
+        <section id="controls">
+            <h2>🎮 Controls &amp; Secret Shortcuts</h2>
+            <ul>
+                <li><strong>Jump / Ship Thrust:</strong> Press <code>Space</code>, <code>Up Arrow</code>, or <code>Left Click / Tap</code>. Hold down to keep jumping or fly upward in Ship mode.</li>
+                <li><strong>Mid-Air Jump Orbs:</strong> Tap while overlapping a yellow ring to trigger an extra mid-air boost.</li>
+                <li><strong>Practice Checkpoints:</strong> Enable <em>Practice Mode</em> on the menu, then press <code>Z</code> to drop a green checkpoint and <code>X</code> to delete the last one.</li>
+                <li><strong>Hitbox Visualizer:</strong> Press <code>H</code> anytime during gameplay to toggle red obstacle and green player hitboxes.</li>
+                <li><strong>Pause / Resume:</strong> Press <code>P</code> or <code>Esc</code>.</li>
+            </ul>
+        </section>
+
+        <section id="physics">
+            <h2>⚡ Modding Physics &amp; Speed (<code>game.js</code>)</h2>
+            <p>Open <code>game.js</code> in Notepad, VS Code, or any text editor. At the top of Part 1, you can tweak the core constants to create low-gravity moon mods or hyper-speed challenges:</p>
+            <pre>const BASE_GRAVITY = 0.85;   // Lower = floatier jumps (try 0.55)
+const JUMP_FORCE   = -13.2;  // More negative = higher jump (try -16.0)
+const PAD_FORCE    = -19.2;  // Yellow jump pad bounce strength
+const ORB_FORCE    = -13.8;  // Mid-air yellow ring boost
+const BASE_SPEED   = 7.2;    // Horizontal scroll speed (try 10.5)</pre>
+            <p><strong>God Mode (Invincibility Mod):</strong> Inside <code>game.js</code>, locate <code>async function triggerCrash()</code> and add <code>return;</code> as the very first line inside the function to pass straight through spikes.</p>
+        </section>
+
+<section id="skins">
             <h2>🎨 Adding Custom Skins &amp; Faces (<code>app.js</code>)</h2>
             <p>Open <code>app.js</code> and look at the <code>SKINS</code> array at the top of the file. Add a new object line to unlock your own custom color square immediately (<code>req: 0</code>):</p>
             <pre>const SKINS = [
