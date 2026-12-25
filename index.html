@@ -33,39 +33,99 @@
             text-align: center;
             margin-bottom: 28px;
         }
-        .logo-square {
+
+        /* Secret Easter Egg Mini-Course & Character */
+        .mini-course {
             display: block;
-            width: 54px;
-            height: 54px;
-            background: #00f3ff;
-            border: 4px solid #090913;
-            outline: 3px solid #ff007f;
-            margin: 0 auto 16px;
-            transform: rotate(-8deg);
-            box-shadow: 0 0 20px rgba(0, 243, 255, 0.6);
+            width: 150px;
+            height: 76px;
+            margin: 0 auto 14px;
             position: relative;
             cursor: default;
             text-decoration: none;
+            overflow: hidden;
+        }
+        .course-floor {
+            position: absolute;
+            bottom: 4px;
+            left: 10px;
+            right: 10px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00f3ff, transparent);
+            opacity: 0.35;
+            transition: opacity 0.25s ease;
+        }
+        .mini-course:hover .course-floor {
+            opacity: 1;
+            box-shadow: 0 0 8px #00f3ff;
+        }
+        .course-spike {
+            position: absolute;
+            bottom: 6px;
+            right: -22px;
+            width: 0;
+            height: 0;
+            border-left: 9px solid transparent;
+            border-right: 9px solid transparent;
+            border-bottom: 18px solid #ff007f;
+            filter: drop-shadow(0 0 6px #ff007f);
+            opacity: 0;
+        }
+        .logo-square {
+            position: absolute;
+            bottom: 6px;
+            left: 50%;
+            width: 44px;
+            height: 44px;
+            background: #00f3ff;
+            border: 3px solid #090913;
+            outline: 2px solid #ff007f;
+            transform: translateX(-50%) rotate(-8deg);
+            box-shadow: 0 0 18px rgba(0, 243, 255, 0.6);
+            transition: transform 0.2s ease;
         }
         .logo-square::before, .logo-square::after {
             content: '';
             position: absolute;
-            width: 8px;
-            height: 8px;
+            width: 7px;
+            height: 7px;
             background: #090913;
-            top: 12px;
+            top: 10px;
         }
-        .logo-square::before { left: 10px; }
-        .logo-square::after { right: 10px; }
+        .logo-square::before { left: 8px; }
+        .logo-square::after { right: 8px; }
         .logo-mouth {
             position: absolute;
-            width: 22px;
-            height: 5px;
+            width: 18px;
+            height: 4px;
             background: #090913;
-            bottom: 10px;
+            bottom: 8px;
             left: 50%;
             transform: translateX(-50%);
         }
+
+        /* Hover Course Animations */
+        .mini-course:hover .logo-square {
+            animation: squareCourseJump 0.85s cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+        }
+        .mini-course:hover .course-spike {
+            animation: spikeSlide 0.85s linear infinite;
+        }
+
+        @keyframes squareCourseJump {
+            0%   { transform: translate(-50%, 0) rotate(0deg); }
+            18%  { transform: translate(-50%, 0) rotate(0deg); }
+            50%  { transform: translate(-50%, -26px) rotate(90deg); }
+            82%  { transform: translate(-50%, 0) rotate(180deg); }
+            100% { transform: translate(-50%, 0) rotate(180deg); }
+        }
+        @keyframes spikeSlide {
+            0%   { right: -20px; opacity: 0; }
+            15%  { opacity: 1; }
+            85%  { opacity: 1; }
+            100% { right: 155px; opacity: 0; }
+        }
+
         h1 {
             font-size: 40px;
             font-weight: 900;
@@ -204,8 +264,12 @@
 <body>
     <div class="container">
         <div class="header">
-            <a href="down/index.html" class="logo-square" aria-label="SquareDazh">
-                <span class="logo-mouth"></span>
+            <a href="down/index.html" class="mini-course" aria-label="SquareDazh">
+                <span class="course-floor"></span>
+                <span class="course-spike"></span>
+                <span class="logo-square">
+                    <span class="logo-mouth"></span>
+                </span>
             </a>
             <h1>SQUAREDAZH</h1>
             <p class="subtitle">Fast-paced 2D neon rhythm runner • Offline browser edition</p>
