@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SquareDazh — Official Download</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: radial-gradient(circle at top, #181836 0%, #070710 100%);
+            color: #ffffff;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+        .container {
+            max-width: 680px;
+            width: 100%;
+            background: rgba(12, 12, 28, 0.92);
+            border: 2px solid #00f3ff;
+            border-radius: 16px;
+            padding: 36px 32px;
+            box-shadow: 0 0 45px rgba(0, 243, 255, 0.2);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+        .logo-square {
+            width: 54px;
+            height: 54px;
+            background: #00f3ff;
+            border: 4px solid #090913;
+            outline: 3px solid #ff007f;
+            margin: 0 auto 16px;
+            transform: rotate(-8deg);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.6);
+            position: relative;
+        }
+        .logo-square::before, .logo-square::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #090913;
+            top: 12px;
+        }
+        .logo-square::before { left: 10px; }
+        .logo-square::after { right: 10px; }
+        h1 {
+            font-size: 40px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            color: #00f3ff;
+            text-shadow: 2px 2px #ff007f;
+            margin-bottom: 8px;
+        }
+        .subtitle {
+            color: #c8c8e0;
+            font-size: 16px;
+        }
+        .download-all-box {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .btn-main {
+            display: inline-block;
+            background: linear-gradient(90deg, #00f3ff, #00b8ff);
+            color: #070710;
+            font-size: 18px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            padding: 15px 34px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 0 25px rgba(0, 243, 255, 0.45);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .btn-main:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 35px rgba(0, 243, 255, 0.75);
+        }
+        .file-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+        .file-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(0, 243, 255, 0.25);
+            border-radius: 10px;
+            padding: 12px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .file-info strong {
+            display: block;
+            font-size: 14px;
+            color: #ffffff;
+        }
+        .file-info span {
+            font-size: 12px;
+            color: #9a9ab8;
+        }
+        .btn-file {
+            background: rgba(255, 0, 127, 0.18);
+            border: 1px solid #ff007f;
+            color: #ff007f;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 800;
+            text-decoration: none;
+            transition: 0.15s;
+        }
+        .btn-file:hover {
+            background: #ff007f;
+            color: #ffffff;
+        }
+        .safety-box {
+            background: rgba(57, 255, 20, 0.06);
+            border: 1px solid rgba(57, 255, 20, 0.4);
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin-bottom: 22px;
+        }
+        .safety-box h2 {
+            font-size: 16px;
+            color: #39ff14;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .safety-box ul {
+            list-style: none;
+            font-size: 13px;
+            color: #d8e8d8;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .safety-box li::before {
+            content: '✓ ';
+            color: #39ff14;
+            font-weight: bold;
+        }
+        .steps {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            padding: 16px 20px;
+            font-size: 13px;
+            color: #c8c8e0;
+        }
+        .steps h3 {
+            font-size: 14px;
+            color: #00f3ff;
+            margin-bottom: 8px;
+        }
+        .steps ol {
+            padding-left: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        code {
+            background: rgba(0, 243, 255, 0.15);
+            color: #00f3ff;
+            padding: 2px 5px;
+            border-radius: 4px;
+        }
+        @media (max-width: 540px) {
+            .file-list { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-square"></div>
+            <h1>SQUAREDAZH</h1>
+            <p class="subtitle">Fast-paced 2D neon rhythm runner • Offline browser edition</p>
+        </div>
+
+        <div class="download-all-box">
+            <button id="downloadAllBtn" class="btn-main">⬇ DOWNLOAD GAME FILES (4 FILES)</button>
+        </div>
+
+        <div class="file-list">
+            <div class="file-card">
+                <div class="file-info">
+                    <strong>squaredazh.html</strong>
+                    <span>Game launcher & UI</span>
+                </div>
+                <a href="squaredazh.html" download="squaredazh.html" class="btn-file">GET</a>
+            </div>
+            <div class="file-card">
+                <div class="file-info">
+                    <strong>style.css</strong>
+                    <span>Neon theme & layout</span>
+                </div>
+                <a href="style.css" download="style.css" class="btn-file">GET</a>
+            </div>
+            <div class="file-card">
+                <div class="file-info">
+                    <strong>app.js</strong>
+                    <span>Synth audio & saves</span>
+                </div>
+                <a href="app.js" download="app.js" class="btn-file">GET</a>
+            </div>
+            <div class="file-card">
+                <div class="file-info">
+                    <strong>game.js</strong>
+                    <span>2D physics & levels</span>
+                </div>
+                <a href="game.js" download="game.js" class="btn-file">GET</a>
+            </div>
+        </div>
+
+        <div class="safety-box">
+            <h2>🛡️ 100% Safe & Open Plain-Text Web Files</h2>
+            <ul>
+                <li><strong>No Executables (.exe / .dmg / .apk):</strong> Contains only plain-text HTML, CSS, and JavaScript files that run safely inside your web browser's sandbox.</li>
+                <li><strong>Inspectable Source Code:</strong> Open any of the 4 files in Notepad, VS Code, or any text editor before running to read every single line of code.</li>
+                <li><strong>Zero External Tracking or Network Calls:</strong> Works 100% offline with no external scripts, ads, or analytics. Progress stays locally on your device via IndexedDB.</li>
+            </ul>
+        </div>
+
+        <div class="steps">
+            <h3>How to Play Locally:</h3>
+            <ol>
+                <li>Put all 4 downloaded files (<code>index.html</code>, <code>style.css</code>, <code>app.js</code>, <code>game.js</code>) into the <strong>same folder</strong>.</li>
+                <li>Double-click <code>index.html</code> to launch the game in Chrome, Edge, Firefox, or Safari.</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('downloadAllBtn').addEventListener('click', () => {
+            const files = ['down/index.html', 'down/style.css', 'down/app.js', 'down/game.js'];
+            files.forEach((file, index) => {
+                setTimeout(() => {
+                    const link = document.createElement('a');
+                    link.href = file;
+                    link.download = file;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                }, index * 250);
+            });
+        });
+    </script>
+</body>
+</html>
