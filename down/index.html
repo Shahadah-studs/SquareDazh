@@ -1,1 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SquareDazh Ultimate</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-wrapper">
+        <div id="game-container">
+            <canvas id="gameCanvas" width="800" height="450"></canvas>
+
+            <div id="ui-layer">
+                <!-- Top HUD -->
+                <div class="hud">
+                    <div class="hud-left">
+                        <span id="scoreDisplay">SCORE: 0</span>
+                        <span id="highScoreDisplay">BEST: 0</span>
+                        <span id="coinDisplay">🪙 0</span>
+                    </div>
+                    <div class="progress-wrap hidden" id="progressWrap">
+                        <div id="progressBar"></div>
+                        <span id="progressText">0%</span>
+                    </div>
+                    <div class="hud-right">
+                        <button id="checkpointBtn" class="icon-btn hidden" title="Place Checkpoint (Z)">💎</button>
+                        <button id="muteBtn" class="icon-btn" title="Toggle Sound">🔊</button>
+                        <button id="fullscreenBtn" class="icon-btn" title="Fullscreen">⛶</button>
+                        <button id="pauseBtn" class="icon-btn" title="Pause (P)">⏸</button>
+                    </div>
+                </div>
+
+                <!-- Main Menu / Crash / Win Overlay -->
+                <div id="menuOverlay" class="overlay-card">
+                    <h1 id="menuTitle">SQUAREDAZH</h1>
+                    <p id="menuSubtitle">Tap/Space to Jump • Hold to Fly in Ship Mode</p>
+
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="playTab">PLAY</button>
+                        <button class="tab-btn" data-tab="customTab">GARAGE</button>
+                        <button class="tab-btn" data-tab="editorTab">EDITOR</button>
+                    </div>
+
+                    <!-- TAB 1: MODE & LEVEL SELECT -->
+                    <div id="playTab" class="tab-panel active">
+                        <div class="mode-grid">
+                            <button class="mode-btn selected" data-mode="ENDLESS">♾️ ENDLESS</button>
+                            <button class="mode-btn" data-mode="DAILY">📅 DAILY SEED</button>
+                            <button class="mode-btn" data-mode="LVL1">⚡ LVL 1: GENESIS</button>
+                            <button class="mode-btn" data-mode="LVL2">🌀 LVL 2: FLUX</button>
+                            <button class="mode-btn" data-mode="CUSTOM">🛠️ CUSTOM LVL</button>
+                        </div>
+                        <div class="toggles-row">
+                            <label><input type="checkbox" id="practiceToggle"> Practice Mode (Z = Checkpoint)</label>
+                            <label><input type="checkbox" id="hitboxToggle"> Show Hitboxes (H)</label>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: SKIN, FACE & TRAIL GARAGE -->
+                    <div id="customTab" class="tab-panel hidden">
+                        <div class="garage-label">COLOR SKIN <span id="skinStatus">Cyber Cyan</span></div>
+                        <div id="skinGrid" class="option-grid"></div>
+                        <div class="garage-split">
+                            <div>
+                                <div class="garage-label">FACE</div>
+                                <div id="faceGrid" class="mini-grid"></div>
+                            </div>
+                            <div>
+                                <div class="garage-label">TRAIL</div>
+                                <div id="trailGrid" class="mini-grid"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: LEVEL EDITOR -->
+                    <div id="editorTab" class="tab-panel hidden">
+                        <p class="small-note">Open the interactive grid builder or paste a level JSON code.</p>
+                        <div class="btn-group">
+                            <button id="openEditorBtn" class="secondary-btn">OPEN GRID EDITOR</button>
+                            <button id="importJsonBtn" class="secondary-btn">IMPORT JSON</button>
+                        </div>
+                    </div>
+
+                    <div class="btn-group main-actions">
+                        <button id="playBtn" class="primary-btn">LAUNCH</button>
+                        <button id="shareBtn" class="secondary-btn hidden">SHARE</button>
+                    </div>
+                </div>
+
+                <!-- Pause Overlay -->
+                <div id="pauseOverlay" class="overlay-card hidden">
+                    <h1>PAUSED</h1>
+                    <div class="toggles-row">
+                        <label><input type="checkbox" id="pauseHitboxToggle"> Show Hitboxes (H)</label>
+                    </div>
+                    <div class="btn-group">
+                        <button id="resumeBtn" class="primary-btn">RESUME</button>
+                        <button id="restartBtn" class="secondary-btn">RESTART</button>
+                        <button id="quitBtn" class="secondary-btn">MENU</button>
+                    </div>
+                </div>
+
+                <!-- Level Editor Toolbar Overlay -->
+                <div id="editorOverlay" class="editor-hud hidden">
+                    <div class="editor-tools" id="editorPalette"></div>
+                    <div class="editor-actions">
+                        <button id="editorPrevBtn" class="icon-btn">◀</button>
+                        <span id="editorPageLabel">Sec 1</span>
+                        <button id="editorNextBtn" class="icon-btn">▶</button>
+                        <button id="editorClearBtn" class="secondary-btn small">CLEAR</button>
+                        <button id="editorExportBtn" class="secondary-btn small">EXPORT</button>
+                        <button id="editorTestBtn" class="primary-btn small">TEST</button>
+                        <button id="editorExitBtn" class="secondary-btn small">EXIT</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
 
