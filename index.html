@@ -34,6 +34,7 @@
             margin-bottom: 28px;
         }
         .logo-square {
+            display: block;
             width: 54px;
             height: 54px;
             background: #00f3ff;
@@ -43,6 +44,8 @@
             transform: rotate(-8deg);
             box-shadow: 0 0 20px rgba(0, 243, 255, 0.6);
             position: relative;
+            cursor: default;
+            text-decoration: none;
         }
         .logo-square::before, .logo-square::after {
             content: '';
@@ -54,6 +57,15 @@
         }
         .logo-square::before { left: 10px; }
         .logo-square::after { right: 10px; }
+        .logo-mouth {
+            position: absolute;
+            width: 22px;
+            height: 5px;
+            background: #090913;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
         h1 {
             font-size: 40px;
             font-weight: 900;
@@ -88,6 +100,10 @@
         .btn-main:hover {
             transform: translateY(-2px);
             box-shadow: 0 0 35px rgba(0, 243, 255, 0.75);
+        }
+        .btn-main:disabled {
+            opacity: 0.65;
+            cursor: wait;
         }
         .file-list {
             display: grid;
@@ -188,13 +204,15 @@
 <body>
     <div class="container">
         <div class="header">
-            <div class="logo-square"></div>
+            <a href="down/index.html" class="logo-square" aria-label="SquareDazh">
+                <span class="logo-mouth"></span>
+            </a>
             <h1>SQUAREDAZH</h1>
             <p class="subtitle">Fast-paced 2D neon rhythm runner • Offline browser edition</p>
         </div>
 
         <div class="download-all-box">
-            <button id="downloadAllBtn" class="btn-main">⬇ DOWNLOAD GAME FILES (4 FILES)</button>
+            <button id="downloadZipBtn" class="btn-main">⬇ DOWNLOAD SQUAREDAZH.ZIP</button>
         </div>
 
         <div class="file-list">
@@ -232,7 +250,7 @@
             <h2>🛡️ 100% Safe & Open Plain-Text Web Files</h2>
             <ul>
                 <li><strong>No Executables (.exe / .dmg / .apk):</strong> Contains only plain-text HTML, CSS, and JavaScript files that run safely inside your web browser's sandbox.</li>
-                <li><strong>Inspectable Source Code:</strong> Open any of the 4 files in Notepad, VS Code, or any text editor before running to read every single line of code.</li>
+                <li><strong>Inspectable Source Code:</strong> Extract the ZIP and open any of the 4 files in Notepad, VS Code, or any text editor before running to read every single line of code.</li>
                 <li><strong>Zero External Tracking or Network Calls:</strong> Works 100% offline with no external scripts, ads, or analytics. Progress stays locally on your device via IndexedDB.</li>
             </ul>
         </div>
@@ -240,30 +258,136 @@
         <div class="steps">
             <h3>How to Play Locally:</h3>
             <ol>
-                <li>Put all 4 downloaded files (<code>index.html</code>, <code>style.css</code>, <code>app.js</code>, <code>game.js</code>) into the <strong>same folder</strong> on your device.</li>
-                <li>Double-click <code>index.html</code> to launch SquareDazh in Chrome, Edge, Firefox, or Safari.</li>
+                <li>Extract <code>SquareDazh.zip</code> so all 4 files (<code>index.html</code>, <code>style.css</code>, <code>app.js</code>, <code>game.js</code>) are in the <strong>same folder</strong>.</li>
+                <li>Double-click <code>index.html</code> inside that folder to launch SquareDazh in Chrome, Edge, Firefox, or Safari.</li>
             </ol>
         </div>
     </div>
-
     <script>
-        document.getElementById('downloadAllBtn').addEventListener('click', () => {
-            const files = [
-                { path: 'down/index.html', name: 'index.html' },
-                { path: 'down/style.css', name: 'style.css' },
-                { path: 'down/app.js', name: 'app.js' },
-                { path: 'down/game.js', name: 'game.js' }
-            ];
-            files.forEach((file, index) => {
-                setTimeout(() => {
-                    const link = document.createElement('a');
-                    link.href = file.path;
-                    link.download = file.name;
-                    document.body.appendChild(link);
-                    link.click();
-                    document.body.removeChild(link);
-                }, index * 250);
+        const crcTable = (() => {
+            const table = new Uint32Array(256);
+            for (let n = 0; n < 256; n++) {
+                let c = n;
+                for (let k = 0; k < 8; k++) {
+                    c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+                }
+                table[n] = c;
+            }
+            return table;
+        })();
+
+        function crc32(bytes) {
+            let crc = 0xFFFFFFFF;
+            for (let i = 0; i < bytes.length; i++) {
+                crc = (crc >>> 8) ^ crcTable[(crc ^ bytes[i]) & 0xFF];
+            }
+            return (crc ^ 0xFFFFFFFF) >>> 0;
+        }
+
+        function createZipBlob(files) {
+            const encoder = new TextEncoder();
+            const localChunks = [];
+            const centralChunks = [];
+            let offset = 0;
+
+            for (const file of files) {
+                const nameBytes = encoder.encode(file.name);
+                const dataBytes = file.data;
+                const crc = crc32(dataBytes);
+                const size = dataBytes.length;
+
+                const localHeader = new ArrayBuffer(30 + nameBytes.length);
+                const lv = new DataView(localHeader);
+                lv.setUint32(0, 0x04034b50, true);
+                lv.setUint16(4, 20, true);
+                lv.setUint16(6, 0, true);
+                lv.setUint16(8, 0, true);
+                lv.setUint16(10, 0, true);
+                lv.setUint16(12, 0, true);
+                lv.setUint32(14, crc, true);
+                lv.setUint32(18, size, true);
+                lv.setUint32(22, size, true);
+                lv.setUint16(26, nameBytes.length, true);
+                lv.setUint16(28, 0, true);
+                new Uint8Array(localHeader, 30).set(nameBytes);
+
+                localChunks.push(new Uint8Array(localHeader), dataBytes);
+
+                const centralHeader = new ArrayBuffer(46 + nameBytes.length);
+                const cv = new DataView(centralHeader);
+                cv.setUint32(0, 0x02014b50, true);
+                cv.setUint16(4, 20, true);
+                cv.setUint16(6, 20, true);
+                cv.setUint16(8, 0, true);
+                cv.setUint16(10, 0, true);
+                cv.setUint16(12, 0, true);
+                cv.setUint16(14, 0, true);
+                cv.setUint32(16, crc, true);
+                cv.setUint32(20, size, true);
+                cv.setUint32(24, size, true);
+                cv.setUint16(28, nameBytes.length, true);
+                cv.setUint16(30, 0, true);
+                cv.setUint16(32, 0, true);
+                cv.setUint16(34, 0, true);
+                cv.setUint16(36, 0, true);
+                cv.setUint32(38, 0, true);
+                cv.setUint32(42, offset, true);
+                new Uint8Array(centralHeader, 46).set(nameBytes);
+
+                centralChunks.push(new Uint8Array(centralHeader));
+                offset += localHeader.byteLength + size;
+            }
+
+            const centralSize = centralChunks.reduce((sum, c) => sum + c.length, 0);
+
+            const eocd = new ArrayBuffer(22);
+            const ev = new DataView(eocd);
+            ev.setUint32(0, 0x06054b50, true);
+            ev.setUint16(4, 0, true);
+            ev.setUint16(6, 0, true);
+            ev.setUint16(8, files.length, true);
+            ev.setUint16(10, files.length, true);
+            ev.setUint32(12, centralSize, true);
+            ev.setUint32(16, offset, true);
+            ev.setUint16(20, 0, true);
+
+            return new Blob([...localChunks, ...centralChunks, new Uint8Array(eocd)], {
+                type: 'application/zip'
             });
+        }
+
+        const zipBtn = document.getElementById('downloadZipBtn');
+        zipBtn.addEventListener('click', async () => {
+            const origText = zipBtn.textContent;
+            zipBtn.disabled = true;
+            zipBtn.textContent = '⏳ BUNDLING ZIP...';
+
+            try {
+                const fileNames = ['index.html', 'style.css', 'app.js', 'game.js'];
+                const fetchedFiles = await Promise.all(
+                    fileNames.map(async (name) => {
+                        const res = await fetch(`down/${name}`);
+                        if (!res.ok) throw new Error(`Failed to fetch down/${name}`);
+                        const buf = await res.arrayBuffer();
+                        return { name, data: new Uint8Array(buf) };
+                    })
+                );
+
+                const zipBlob = createZipBlob(fetchedFiles);
+                const url = URL.createObjectURL(zipBlob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'SquareDazh.zip';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            } catch (err) {
+                alert('Could not bundle ZIP when opened directly via file://. Deploy to a web host (like Cloudflare Pages or Netlify) or use the individual GET buttons below!');
+            } finally {
+                zipBtn.disabled = false;
+                zipBtn.textContent = origText;
+            }
         });
     </script>
 </body>
