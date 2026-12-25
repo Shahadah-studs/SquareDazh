@@ -1,0 +1,48 @@
+        <section id="skins">
+            <h2>🎨 Adding Custom Skins &amp; Faces (<code>app.js</code>)</h2>
+            <p>Open <code>app.js</code> and look at the <code>SKINS</code> array at the top of the file. Add a new object line to unlock your own custom color square immediately (<code>req: 0</code>):</p>
+            <pre>const SKINS = [
+    { id: 'cyber', name: 'Cyber Cyan', color: '#00f3ff', eye: '#090913', reqType: 'score', req: 0 },
+    // Add your custom mod skin below:
+    { id: 'ice', name: 'Arctic White', color: '#ffffff', eye: '#00aaff', reqType: 'score', req: 0 }
+];</pre>
+            <p>You can also add new emoji faces inside the <code>FACES</code> array right below <code>SKINS</code>.</p>
+        </section>
+
+        <section id="levels">
+            <h2>🧱 Building &amp; Sharing Custom Levels (<code>app.js</code>)</h2>
+            <p>You can design levels visually using the in-game <strong>EDITOR</strong> tab, click <strong>EXPORT</strong> to copy the JSON array, and paste it directly into <code>LEVELS</code> inside <code>app.js</code>:</p>
+            <ul>
+                <li><code>gx</code>: Horizontal grid column (1 unit = 40px).</li>
+                <li><code>gy</code>: Vertical grid row (<code>1</code> = ceiling, <code>8</code> = ground floor).</li>
+                <li><code>type</code>: Supports <code>SPIKE</code>, <code>SPIKE_DOWN</code>, <code>BLOCK</code>, <code>PAD</code>, <code>ORB</code>, <code>COIN</code>, <code>PORTAL_GRAV_FLIP</code>, <code>PORTAL_GRAV_NORM</code>, <code>PORTAL_SHIP</code>, <code>PORTAL_CUBE</code>, <code>PORTAL_SPEED_FAST</code>, and <code>PORTAL_SPEED_NORM</code>.</li>
+            </ul>
+        </section>
+
+        <section id="audio">
+            <h2>🔊 Tweaking the Web Audio Synth (<code>app.js</code>)</h2>
+            <p>SquareDazh generates all sound effects and music mathematically using your browser's Web Audio API—zero MP3 files needed. Inside <code>SoundFX.startMusic()</code> in <code>app.js</code>, edit the <code>notes</code> frequency array (in Hz) to compose your own chiptune bassline:</p>
+            <pre>const notes = [110, 110, 146.83, 130.81, 110, 164.81, 146.83, 130.81];</pre>
+        </section>
+
+        <section id="removal" class="danger-box">
+            <h2>🗑️ How to Remove SquareDazh &amp; Wipe Local Save Data</h2>
+            <p>Because SquareDazh never installs background services, registry keys, or system files, removing it takes two quick steps:</p>
+            <ol>
+                <li><strong>Delete the Game Folder:</strong> Move the folder containing <code>index.html</code>, <code>style.css</code>, <code>app.js</code>, and <code>game.js</code> to your Recycle Bin / Trash.</li>
+                <li><strong>Clear Browser Save Data (Optional):</strong> High scores, unlocked coins, ghost replays, and custom editor levels are stored in your browser's local <code>IndexedDB</code> under <code>SquareDazhUltimateDB</code>. You can wipe it manually in DevTools (<code>F12 → Application → IndexedDB → Delete database</code>) or click the button below:</li>
+            </ol>
+            <button id="wipeDbBtn" class="wipe-btn">🗑️ WIPE SAVED GAME DATA NOW</button>
+        </section>
+    </div>
+
+    <script>
+        document.getElementById('wipeDbBtn').addEventListener('click', () => {
+            const req = indexedDB.deleteDatabase('SquareDazhUltimateDB');
+            req.onsuccess = () => alert('SquareDazhUltimateDB save data has been completely deleted from this browser.');
+            req.onerror = () => alert('Could not delete database—close any open SquareDazh game tabs first and try again.');
+            req.onblocked = () => alert('Deletion blocked: please close any open SquareDazh game tabs first.');
+        });
+    </script>
+</body>
+</html>
