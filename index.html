@@ -200,31 +200,31 @@
         <div class="file-list">
             <div class="file-card">
                 <div class="file-info">
-                    <strong>squaredazh.html</strong>
+                    <strong>index.html</strong>
                     <span>Game launcher & UI</span>
                 </div>
-                <a href="squaredazh.html" download="squaredazh.html" class="btn-file">GET</a>
+                <a href="down/index.html" download="index.html" class="btn-file">GET</a>
             </div>
             <div class="file-card">
                 <div class="file-info">
                     <strong>style.css</strong>
                     <span>Neon theme & layout</span>
                 </div>
-                <a href="style.css" download="style.css" class="btn-file">GET</a>
+                <a href="down/style.css" download="style.css" class="btn-file">GET</a>
             </div>
             <div class="file-card">
                 <div class="file-info">
                     <strong>app.js</strong>
                     <span>Synth audio & saves</span>
                 </div>
-                <a href="app.js" download="app.js" class="btn-file">GET</a>
+                <a href="down/app.js" download="app.js" class="btn-file">GET</a>
             </div>
             <div class="file-card">
                 <div class="file-info">
                     <strong>game.js</strong>
                     <span>2D physics & levels</span>
                 </div>
-                <a href="game.js" download="game.js" class="btn-file">GET</a>
+                <a href="down/game.js" download="game.js" class="btn-file">GET</a>
             </div>
         </div>
 
@@ -240,20 +240,25 @@
         <div class="steps">
             <h3>How to Play Locally:</h3>
             <ol>
-                <li>Put all 4 downloaded files (<code>index.html</code>, <code>style.css</code>, <code>app.js</code>, <code>game.js</code>) into the <strong>same folder</strong>.</li>
-                <li>Double-click <code>index.html</code> to launch the game in Chrome, Edge, Firefox, or Safari.</li>
+                <li>Put all 4 downloaded files (<code>index.html</code>, <code>style.css</code>, <code>app.js</code>, <code>game.js</code>) into the <strong>same folder</strong> on your device.</li>
+                <li>Double-click <code>index.html</code> to launch SquareDazh in Chrome, Edge, Firefox, or Safari.</li>
             </ol>
         </div>
     </div>
 
     <script>
         document.getElementById('downloadAllBtn').addEventListener('click', () => {
-            const files = ['down/index.html', 'down/style.css', 'down/app.js', 'down/game.js'];
+            const files = [
+                { path: 'down/index.html', name: 'index.html' },
+                { path: 'down/style.css', name: 'style.css' },
+                { path: 'down/app.js', name: 'app.js' },
+                { path: 'down/game.js', name: 'game.js' }
+            ];
             files.forEach((file, index) => {
                 setTimeout(() => {
                     const link = document.createElement('a');
-                    link.href = file;
-                    link.download = file;
+                    link.href = file.path;
+                    link.download = file.name;
                     document.body.appendChild(link);
                     link.click();
                     document.body.removeChild(link);
